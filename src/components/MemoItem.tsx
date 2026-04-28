@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { Memo, MEMO_CATEGORIES } from '@/types/memo'
 
 interface MemoItemProps {
@@ -102,6 +103,19 @@ export default function MemoItem({ memo, onEdit, onDelete, onView }: MemoItemPro
           </button>
         </div>
       </div>
+
+      {/* 이미지 썸네일 */}
+      {memo.imageUrl && (
+        <div className="mb-4 rounded-lg overflow-hidden border border-gray-100 dark:border-gray-700">
+          <Image
+            src={memo.imageUrl}
+            alt="메모 이미지"
+            width={400}
+            height={200}
+            className="w-full h-40 object-cover"
+          />
+        </div>
+      )}
 
       {/* 내용 */}
       <div className="mb-4">

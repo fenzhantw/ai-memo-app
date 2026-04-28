@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useCallback, useState } from 'react'
+import Image from 'next/image'
 import dynamic from 'next/dynamic'
 import { Memo, MEMO_CATEGORIES } from '@/types/memo'
 
@@ -235,6 +236,19 @@ export default function MemoViewer({
               </p>
             )}
           </div>
+
+          {/* 첨부 이미지 */}
+          {memo.imageUrl && (
+            <div className="mb-6 rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700">
+              <Image
+                src={memo.imageUrl}
+                alt="메모 첨부 이미지"
+                width={800}
+                height={500}
+                className="w-full object-contain max-h-96"
+              />
+            </div>
+          )}
 
           {/* 내용 */}
           <div className="mb-6" data-color-mode={isDark ? 'dark' : 'light'}>

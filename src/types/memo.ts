@@ -4,6 +4,7 @@ export interface Memo {
   content: string
   category: string
   tags: string[]
+  imageUrl?: string
   createdAt: string
   updatedAt: string
 }
@@ -13,6 +14,7 @@ export interface MemoFormData {
   content: string
   category: string
   tags: string[]
+  imageUrl?: string
 }
 
 export type MemoCategory = 'personal' | 'work' | 'study' | 'idea' | 'other'
